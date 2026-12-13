@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111827" />
+  <title>KİTARA PDF Reader</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>KİTARA PDF</strong>
+      <span id="docTitle">Belge yok</span>
+    </div>
+    <div class="toolbar">
+      <button id="openPdfBtn" class="btn">PDF Aç</button>
+      <button id="scanDirBtn" class="btn">Klasör Tara</button>
+      <button id="toggleDarkBtn" class="btn">Koyu Mod</button>
+      <button id="toggleModeBtn" class="btn">Sürekli Mod</button>
+      <button id="toggleOrientationBtn" class="btn">Dikey</button>
+      <button id="bookmarkBtn" class="btn">Yer İmi</button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <section>
+      <h3>Dosyalar</h3>
+      <div id="fileList" class="list"></div>
+    </section>
+
+    <section>
+      <h3>Gezinme</h3>
+      <div class="inline-controls">
+        <button id="prevPageBtn" class="btn small">Önceki</button>
+        <input id="pageInput" type="number" min="1" value="1" />
+        <span id="totalPages">/ 0</span>
+        <button id="nextPageBtn" class="btn small">Sonraki</button>
+      </div>
+      <div class="inline-controls">
+        <button id="zoomOutBtn" class="btn small">-</button>
+        <span id="zoomLabel">%100</span>
+        <button id="zoomInBtn" class="btn small">+</button>
+      </div>
+      <div class="inline-controls">
+        <input id="searchInput" type="text" placeholder="Belgede ara..." />
+        <button id="searchBtn" class="btn small">Ara</button>
+      </div>
+      <div id="searchResult" class="muted"></div>
+    </section>
+
+    <section>
+      <h3>Açıklama Araçları</h3>
+      <div class="inline-controls wrap">
+        <button id="highlightBtn" class="btn small">Vurgu</button>
+        <button id="underlineBtn" class="btn small">Alt Çizgi</button>
+        <button id="strikeBtn" class="btn small">Üstü Çizili</button>
+        <button id="noteBtn" class="btn small">Not</button>
+        <button id="drawBtn" class="btn small">Serbest Çizim</button>
+        <button id="clearAnnoBtn" class="btn small danger">Temizle</button>
+      </div>
+      <p class="muted">Not: Tarayıcı tabanlı anotasyonlar belge dışında saklanır.</p>
+    </section>
+
+    <section>
+      <h3>Gelişmiş İşlemler</h3>
+      <div class="stack">
+        <button id="fillFormHintBtn" class="btn small">Form Doldurma Bilgisi</button>
+        <button id="exportImagesBtn" class="btn small">PDF → Görsel</button>
+        <button id="exportTextBtn" class="btn small">PDF → Metin</button>
+        <button id="imagesToPdfBtn" class="btn small">Görsel → PDF</button>
+        <button id="protectPdfBtn" class="btn small">Parola Koru (Yeni PDF)</button>
+        <button id="cloudHintBtn" class="btn small">Bulut Senkron Bilgisi</button>
+      </div>
+    </section>
+  </aside>
+
+  <main class="viewer-wrap">
+    <input id="pdfInput" type="file" accept="application/pdf" hidden />
+    <input id="imagesInput" type="file" accept="image/*" multiple hidden />
+    <div id="viewerContainer" class="viewer-container">
+      <div id="pdfViewer" class="pdf-viewer"></div>
+      <canvas id="drawLayer" class="draw-layer"></canvas>
+    </div>
+  </main>
+
+  <template id="noteTemplate">
+    <div class="note-item">
+      <strong>Not</strong>
+      <p></p>
+    </div>
+  </template>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
